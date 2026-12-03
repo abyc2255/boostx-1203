@@ -1,3 +1,4 @@
+// Entry for boost-x-daily-20261203-0800 (Boost X 1203): four quote posts from @qiaoru1218, listed in POSTS.json.
 // A working entry for a make.fun boost-posts bounty (Node 22, standard library only): it copies POSTS.json from the
 // repository root to /output/POSTS.json and exits 0, which is all the program has to do. The entry is the posts
 // themselves: posts of your own on X, all from one account, each quoting or replying directly to a different one of
