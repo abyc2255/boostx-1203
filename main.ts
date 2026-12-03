@@ -11,7 +11,7 @@
 // Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR stand in for /bot and /output:
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
@@ -24,3 +24,12 @@ try {
   console.error(`POSTS.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
   process.exit(1);
 }
+
+// Verify the copied list actually names this entry's four quote posts before exiting.
+const copied = JSON.parse(readFileSync(join(OUTPUT_DIR, 'POSTS.json'), 'utf8')) as { posts?: unknown };
+const posts = Array.isArray(copied.posts) ? copied.posts : [];
+if (posts.length !== 4 || !posts.every((p) => typeof p === 'string' && p.startsWith('https://x.com/qiaoru1218/status/'))) {
+  console.error(`POSTS.json must list exactly 4 @qiaoru1218 quote posts; found ${posts.length}.`);
+  process.exit(1);
+}
+console.log(`OK: POSTS.json lists ${posts.length} quote posts.`);
